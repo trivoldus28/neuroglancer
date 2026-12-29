@@ -102,6 +102,7 @@ import {
   verifyObject,
   verifyOptionalBoolean,
   verifyOptionalObjectProperty,
+  verifyPositiveInt,
   verifyString,
 } from "#src/util/json.js";
 import {
@@ -298,6 +299,7 @@ export class TrackableViewerState extends CompoundTrackable {
       "hideCrossSectionBackground3D",
       viewer.hideCrossSectionBackground3D,
     );
+    this.add("wheelSliceStep", viewer.wheelSliceStep);
     this.add(
       "gpuMemoryLimit",
       viewer.dataContext.chunkQueueManager.capacities.gpuMemory.sizeLimit,
@@ -469,6 +471,8 @@ export class Viewer extends RefCounted implements ViewerState {
   showScaleBar = new TrackableBoolean(true, true);
   showPerspectiveSliceViews = new TrackableBoolean(true, true);
   hideCrossSectionBackground3D = new TrackableBoolean(false, false);
+  /** Number of slices to move per mouse wheel click. */
+  wheelSliceStep = new TrackableValue<number>(1, verifyPositiveInt);
   visibleLayerRoles = allRenderLayerRoles();
   showDefaultAnnotations = new TrackableBoolean(true, true);
   crossSectionBackgroundColor = new TrackableRGB(

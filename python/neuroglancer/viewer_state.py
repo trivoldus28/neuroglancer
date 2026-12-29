@@ -2108,6 +2108,9 @@ class ViewerState(JsonObjectWrapper):
     hide_cross_section_background_3d = hideCrossSectionBackground3D = wrapped_property(
         "hideCrossSectionBackground3D", optional(bool, False)
     )
+    wheel_slice_step = wheelSliceStep = wrapped_property(
+        "wheelSliceStep", optional(int, 1)
+    )
     show_axis_lines = showAxisLines = wrapped_property(
         "showAxisLines", optional(bool, True)
     )

@@ -105,6 +105,7 @@ export interface ViewerUIState
   perspectiveViewBackgroundColor: TrackableRGB;
   hideCrossSectionBackground3D: TrackableBoolean;
   pickRadius: TrackableValue<number>;
+  wheelSliceStep: TrackableValue<number>;
   showPanelControls: WatchableValueInterface<boolean>;
 }
 
@@ -189,6 +190,7 @@ export function getCommonViewerState(viewer: ViewerUIState) {
     scaleBarOptions: viewer.scaleBarOptions,
     hideCrossSectionBackground3D: viewer.hideCrossSectionBackground3D,
     pickRadius: viewer.pickRadius,
+    wheelSliceStep: viewer.wheelSliceStep,
   };
 }
 

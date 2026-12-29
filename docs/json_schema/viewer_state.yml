@@ -61,6 +61,11 @@ properties:
     type: boolean
     title: "Indicates whether to hide the background of cross-section views in the 3-d view of `~DataPanelLayoutType.4panel` and `~DataPanelLayoutType.4panel-alt` layouts."
     default: false
+  wheelSliceStep:
+    type: integer
+    minimum: 1
+    title: "Number of slices to move per mouse wheel click in data panels.  Holding shift moves 10 times as many."
+    default: 1
   gpuMemoryLimit:
     type: integer
     title: "GPU memory limit, in bytes."

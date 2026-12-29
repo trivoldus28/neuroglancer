@@ -102,6 +102,7 @@ export class ViewerSettingsPanel extends SidePanel {
       "Concurrent chunk requests",
       viewer.chunkQueueManager.capacities.download.itemLimit,
     );
+    addLimitWidget("Slices per wheel click", viewer.wheelSliceStep);
 
     const addCheckbox = (
       label: string,

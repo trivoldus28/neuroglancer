@@ -62,6 +62,7 @@ const tempVec3 = vec3.create();
 export interface RenderedDataViewerState extends ViewerState {
   inputEventMap: EventActionMap;
   pickRadius: TrackableValue<number>;
+  wheelSliceStep: TrackableValue<number>;
 }
 
 export class FramePickingData {
@@ -586,6 +587,9 @@ export abstract class RenderedDataPanel extends RenderedPanel {
       },
     );
 
+    // The "1" and "10" in the action names are multiples of `wheelSliceStep`, not
+    // absolute slice counts; they coincide only for the default step of 1.  The
+    // names are kept so that existing custom key bindings continue to work.
     for (const amount of [1, 10]) {
       registerActionListener(
         element,
@@ -598,7 +602,8 @@ export abstract class RenderedDataPanel extends RenderedPanel {
           const delta = e.deltaY !== 0 ? e.deltaY : e.deltaX;
           offset[0] = 0;
           offset[1] = 0;
-          offset[2] = (delta > 0 ? -1 : 1) * amount;
+          offset[2] =
+            (delta > 0 ? -1 : 1) * amount * this.viewer.wheelSliceStep.value;
           navigationState.pose.translateVoxelsRelative(offset);
         },
       );

@@ -105,6 +105,7 @@ export interface LayerGroupViewerState {
   perspectiveViewBackgroundColor: TrackableRGB;
   hideCrossSectionBackground3D: TrackableBoolean;
   pickRadius: TrackableValue<number>;
+  wheelSliceStep: TrackableValue<number>;
 }
 
 export interface LayerGroupViewerOptions {
@@ -364,6 +365,9 @@ export class LayerGroupViewer extends RefCounted {
   }
   get hideCrossSectionBackground3D() {
     return this.viewerState.hideCrossSectionBackground3D;
+  }
+  get wheelSliceStep() {
+    return this.viewerState.wheelSliceStep;
   }
   get showScaleBar() {
     return this.viewerState.showScaleBar;
